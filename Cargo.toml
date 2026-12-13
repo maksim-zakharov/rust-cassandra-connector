@@ -1,0 +1,36 @@
+[package]
+name = "rust-cassandra-connector"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+description = "Rust client for Lite-Invest Cassandra (Prop) trading API: REST + SignalR WebSockets (not Apache Cassandra)"
+license = "MIT"
+readme = "README.md"
+keywords = ["cassandra", "lite-invest", "trading", "signalr"]
+categories = ["api-bindings", "asynchronous"]
+repository = "https://github.com/maksim-zakharov/rust-cassandra-connector"
+
+[features]
+default = []
+live = []
+
+[dependencies]
+futures-util = "0.3"
+parking_lot = "0.12"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time"] }
+tokio-tungstenite = { version = "0.26", features = ["rustls-tls-webpki-roots"] }
+tracing = "0.1"
+url = "2"
+urlencoding = "2"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time", "test-util"] }
+wiremock = "0.6"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[package.metadata.docs.rs]
+all-features = true
