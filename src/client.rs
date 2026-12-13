@@ -93,6 +93,24 @@ impl CassandraClient {
         self.transport.session.set_credentials(email, password);
     }
 
+    /// Пишет токены в сессию (для Tauri-хаба после Refresh с фронта).
+    pub fn set_tokens(&self, tokens: crate::session::SessionTokens) {
+        self.transport.session.set_tokens(tokens);
+    }
+
+    /// Email в сессию (без смены пароля).
+    pub fn set_email(&self, email: impl Into<String>) {
+        self.transport.session.set_email(email);
+    }
+
+    /// Есть ли access token (достаточно для REST-прокси).
+    pub fn has_access_token(&self) -> bool {
+        self.transport
+            .session
+            .access_token()
+            .is_some_and(|t| !t.is_empty())
+    }
+
     /// Выбранный торговый счёт.
     pub fn set_trade_account(&self, account: impl Into<String>) {
         self.transport.session.set_trade_account(account);

@@ -135,9 +135,5 @@ pub fn refresh_to_tokens(refresh: &RefreshResponse, fallback_refresh: &str) -> S
 }
 
 fn truncate(s: &str) -> String {
-    if s.len() > 200 {
-        format!("{}…", &s[..200])
-    } else {
-        s.to_string()
-    }
+    crate::error::truncate_utf8(s.to_string(), 200)
 }

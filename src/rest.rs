@@ -18,12 +18,11 @@ impl HttpTransport {
     /// GET /api/Account.
     pub async fn get_account(&self) -> Result<AccountData> {
         let resp: AccountResponse = self.api_json(Method::GET, "/api/Account", None).await?;
-        if !resp.success || resp.data.is_none() {
+        let Some(data) = resp.data.filter(|_| resp.success) else {
             return Err(Error::http(resp.message.unwrap_or_else(|| {
                 "не удалось загрузить аккаунт Cassandra".into()
             })));
-        }
-        let data = resp.data.unwrap();
+        };
         if !data.email.trim().is_empty() {
             self.session.set_email(&data.email);
         }

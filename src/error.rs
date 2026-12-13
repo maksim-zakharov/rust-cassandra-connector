@@ -57,13 +57,25 @@ impl Error {
 
     /// HTTP status + body.
     pub fn http_status(status: u16, body: impl Into<String>) -> Self {
-        let mut body = body.into();
-        if body.len() > 512 {
-            body.truncate(512);
-            body.push('…');
+        Self::HttpStatus {
+            status,
+            body: truncate_utf8(body.into(), 512),
         }
-        Self::HttpStatus { status, body }
     }
+}
+
+/// Обрезает строку по байтам без паники на UTF-8 boundary.
+pub(crate) fn truncate_utf8(s: String, max_bytes: usize) -> String {
+    if s.len() <= max_bytes {
+        return s;
+    }
+    let mut end = max_bytes;
+    while end > 0 && !s.is_char_boundary(end) {
+        end -= 1;
+    }
+    let mut out = s[..end].to_string();
+    out.push('…');
+    out
 }
 
 impl From<reqwest::Error> for Error {
@@ -86,3 +98,18 @@ impl From<url::ParseError> for Error {
 
 /// Результат библиотеки.
 pub type Result<T> = std::result::Result<T, Error>;
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn truncate_utf8_не_паникует_на_границе_символа() {
+        // «я» = 2 байта; max_bytes=3 попадает внутрь символа
+        let s = "абвгдежзий".repeat(20);
+        let out = truncate_utf8(s.clone(), 3);
+        assert!(out.ends_with('…'));
+        assert!(out.is_char_boundary(out.len() - '…'.len_utf8()));
+        let _ = Error::http_status(502, s);
+    }
+}
