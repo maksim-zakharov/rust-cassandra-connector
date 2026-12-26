@@ -4,18 +4,13 @@ Rust-клиент **Lite-Invest Cassandra** (Prop-терминал): REST + Sign
 
 > Это **не** драйвер [Apache Cassandra](https://cassandra.apache.org/). Пакет для торгового API `cassandra.lite-invest.com` / `api-cassandra.lite-invest.com`.
 
+Внутренний крейт: на crates.io не публикуется.
+
 ## Quickstart
 
 ```toml
 [dependencies]
-rust-cassandra-connector = "0.1"
-```
-
-или git:
-
-```toml
-[dependencies]
-rust-cassandra-connector = { git = "https://github.com/maksim-zakharov/rust-cassandra-connector" }
+rust-cassandra-connector = { path = "../rust-cassandra-connector" }
 ```
 
 ```rust

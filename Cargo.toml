@@ -9,6 +9,7 @@ readme = "README.md"
 keywords = ["cassandra", "lite-invest", "trading", "signalr"]
 categories = ["api-bindings", "asynchronous"]
 repository = "https://github.com/maksim-zakharov/rust-cassandra-connector"
+publish = false
 
 [features]
 default = []
@@ -31,6 +32,3 @@ urlencoding = "2"
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time", "test-util"] }
 wiremock = "0.6"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
-
-[package.metadata.docs.rs]
-all-features = true

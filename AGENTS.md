@@ -21,6 +21,11 @@ cargo test
 - `src/client.rs` — `CassandraClient`
 - `tests/http_reauth.rs` — wiremock login / 401
 
+## Публикация
+
+Крейт внутренний: `publish = false`. На crates.io не публиковать.
+Потребители подключают его локальным `path` к соседнему репозиторию.
+
 ## Конвенции
 
 - Публичный API на английском; комментарии/`tracing` — можно на русском.
